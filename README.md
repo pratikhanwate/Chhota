@@ -1,5 +1,7 @@
 # Chhota
 
+[![CI](https://github.com/pratikhanwate/Chhota/actions/workflows/ci.yml/badge.svg)](https://github.com/pratikhanwate/Chhota/actions/workflows/ci.yml)
+
 A URL shortener with custom names, expiry dates and click stats. *Chhota* is Hindi for small.
 
 Built with ASP.NET Core 10, SQL Server, Redis and plain JavaScript.
