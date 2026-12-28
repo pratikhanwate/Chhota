@@ -40,7 +40,7 @@ flowchart LR
 
 ## Design decisions
 
-- **Codes come from a sequence, not a hash.** Each link takes the next number from a SQL `SEQUENCE`, which is multiplied modulo 62⁷ and written in Base62. The mapping is one-to-one, so generated codes never collide and need no retry loop. Neighbouring links also get unrelated codes. This hides the order but isn't a security feature.
+- **Codes come from a sequence, not a hash.** Each link takes the next number from a SQL `SEQUENCE`, which is multiplied modulo 62⁷ and written in Base62. The mapping is one-to-one, so generated codes never collide and need no retry loop. Neighbouring links get codes that look nothing alike. This hides the order from casual view but isn't a security feature.
 - **The database settles races for custom names.** A unique constraint decides who gets a name, with no check-then-insert gap.
 - **Codes are case-sensitive.** The `Code` column uses a binary collation, because SQL Server's usual default would treat `aB3` and `Ab3` as the same code.
 - **Redirects never wait for analytics.** Clicks go into a bounded queue and a background service inserts them in batches, using `OPENJSON` for a single round trip. Under extreme load, clicks are dropped before redirects slow down.

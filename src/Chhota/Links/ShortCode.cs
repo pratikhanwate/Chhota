@@ -10,7 +10,8 @@ public static class ShortCode
 
     // Shares no factor with 62 (2 x 31), so multiplying modulo 62^7 is a
     // one-to-one mapping: different ids always give different codes.
-    private const long Multiplier = 2_654_435_761;
+    // It is close to 62^7 divided by the golden ratio, which spreads neighbours far apart.
+    private const long Multiplier = 2_176_477_521_957;
 
     public static string FromId(long id)
     {

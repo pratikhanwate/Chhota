@@ -17,9 +17,14 @@ public class ShortCodeTests
     }
 
     [Fact]
-    public void Neighbouring_ids_give_unrelated_codes()
+    public void Neighbouring_ids_differ_in_first_and_last_character()
     {
-        Assert.NotEqual(ShortCode.FromId(1)[..3], ShortCode.FromId(2)[..3]);
+        for (long id = 1; id < 1_000; id++)
+        {
+            var (a, b) = (ShortCode.FromId(id), ShortCode.FromId(id + 1));
+            Assert.NotEqual(a[0], b[0]);
+            Assert.NotEqual(a[^1] + 1, (int)b[^1]); // the ending must not simply count up
+        }
     }
 
     [Fact]
