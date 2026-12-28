@@ -1,0 +1,109 @@
+@font-face {
+  font-family: "Anek Latin";
+  src: url("fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  --marigold: #f7a900;
+  --ink: #21164a;
+  --muted: #625b7d;
+  --line: #d9d5e6;
+  --bar: #5b3fc4;
+  --error: #8f1020;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 "Anek Latin", system-ui, sans-serif;
+}
+
+.wrap { max-width: 60rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+.hero { background: var(--marigold); padding-block: 1.25rem 2.5rem; }
+.brand { font-weight: 700; font-size: 1.25rem; }
+
+/* The headline does what the product does: the second line is the same type, squeezed. */
+h1 { font-size: clamp(2.25rem, 9.6vw, 6rem); line-height: .95; margin-top: 2.25rem; letter-spacing: -.02em; }
+h1 span { display: block; white-space: nowrap; }
+.wide { font-weight: 800; font-stretch: 125%; }
+.narrow { font-weight: 600; font-stretch: 75%; }
+.gloss { margin-top: .75rem; }
+
+form { margin-top: 2rem; }
+.row { display: grid; gap: 1rem; margin-top: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: .25rem; }
+
+input, select {
+  width: 100%;
+  height: 3rem;
+  padding: 0 .875rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+input::placeholder { color: var(--muted); opacity: 1; }
+#longUrl { height: 3.75rem; font-size: 1.25rem; }
+input[aria-invalid="true"] { border-color: var(--error); }
+
+button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 0; }
+form button { height: 3rem; padding: 0 1.75rem; background: var(--ink); color: #fff; border: 0; }
+form button:hover { background: #37277a; }
+form button:disabled { opacity: .6; cursor: progress; }
+
+.error { color: var(--error); font-weight: 600; }
+.error:empty { display: none; }
+.field .error { margin-top: .25rem; }
+#form-error { margin-top: 1rem; }
+
+:focus-visible { outline: 3px solid var(--bar); outline-offset: 2px; }
+
+main { padding-block: 2.5rem 4rem; }
+h2 { font-size: 1.5rem; line-height: 1.2; }
+#empty { color: var(--muted); margin-top: .5rem; }
+#links { list-style: none; padding: 0; margin-top: .5rem; }
+#links li { border-bottom: 1px solid var(--line); padding-block: 1rem; }
+
+.link { display: grid; gap: .75rem; }
+.urls { min-width: 0; }
+.short { color: var(--ink); font-size: 1.25rem; font-weight: 600; overflow-wrap: anywhere; text-underline-offset: .2em; }
+.long { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.actions { display: flex; gap: .5rem; }
+.actions button { min-height: 2.75rem; padding: 0 1rem; background: #fff; color: var(--ink); border: 1px solid var(--ink); white-space: nowrap; }
+.actions button:hover { background: #f1eefa; }
+
+.stats { margin-top: 1.25rem; display: grid; gap: 1.5rem; }
+.stats[hidden] { display: none; }
+.stats h3 { font-size: 1.0625rem; }
+
+.chart { position: relative; display: grid; grid-template-columns: repeat(14, 1fr); height: 8rem; border-bottom: 1px solid var(--muted); margin-top: 1.75rem; }
+.day { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.day i { display: block; width: calc(100% - 2px); max-width: 24px; background: var(--bar); border-radius: 4px 4px 0 0; }
+.day:hover i, .day:focus i { background: var(--ink); }
+.tip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); padding: .125rem .5rem; background: var(--ink); color: #fff; font-size: .875rem; white-space: nowrap; pointer-events: none; opacity: 0; z-index: 1; }
+.day:nth-child(-n+3) .tip { left: 0; transform: none; }
+.day:nth-last-child(-n+3) .tip { left: auto; right: 0; transform: none; }
+.day:hover .tip, .day:focus .tip { opacity: 1; }
+.axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .875rem; margin-top: .25rem; }
+
+.sources { width: 100%; border-collapse: collapse; margin-top: .25rem; }
+.sources td { padding: .25rem 0; overflow-wrap: anywhere; }
+.sources td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 44rem) {
+  .row { grid-template-columns: 1fr 11rem auto; align-items: start; }
+  /* Lines the button up with the inputs, below their labels. */
+  .row button { margin-top: calc(1.5em + .25rem); }
+  .link { grid-template-columns: 1fr auto; align-items: center; }
+  .stats { grid-template-columns: 3fr 2fr; gap: 3rem; }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chhota: short links with click stats</title>
+  <meta name="description" content="Shorten a link, give it a name, and see how many people click it.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f7a900'/><rect x='6' y='13' width='20' height='6' fill='%2321164a'/></svg>">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="brand">Chhota</p>
+      <h1><span class="wide">Long link in.</span> <span class="narrow">Chhota link out.</span></h1>
+      <p class="gloss">Chhota is Hindi for small.</p>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="longUrl">Link to shorten</label>
+          <input id="longUrl" name="longUrl" type="url" inputmode="url" autocomplete="off"
+                 placeholder="https://" aria-describedby="longUrl-error">
+          <p class="error" id="longUrl-error" role="alert"></p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="alias">Custom name (optional)</label>
+            <input id="alias" name="alias" autocomplete="off" autocapitalize="off" spellcheck="false"
+                   maxlength="20" placeholder="my-portfolio" aria-describedby="alias-error">
+            <p class="error" id="alias-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="expiry">Expires</label>
+            <select id="expiry" name="expiry">
+              <option value="">Never</option>
+              <option value="1">In 1 day</option>
+              <option value="7">In 7 days</option>
+              <option value="30">In 30 days</option>
+            </select>
+          </div>
+          <button type="submit">Shorten link</button>
+        </div>
+        <p class="error" id="form-error" role="alert"></p>
+      </form>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2>Your links</h2>
+    <p id="empty">Links you shorten in this browser are listed here, with their clicks.</p>
+    <ul id="links"></ul>
+    <p class="sr-only" id="status" role="status"></p>
+  </main>
+
+  <template id="link-template">
+    <li>
+      <div class="link">
+        <div class="urls">
+          <a class="short" target="_blank" rel="noopener"></a>
+          <p class="long"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="copy">Copy</button>
+          <button type="button" class="toggle" aria-expanded="false">Show clicks</button>
+        </div>
+      </div>
+      <div class="stats" hidden></div>
+    </li>
+  </template>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

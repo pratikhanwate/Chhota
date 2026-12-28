@@ -1,0 +1,22 @@
+# Local development only. Set MSSQL_SA_PASSWORD in a .env file to change the password.
+services:
+  web:
+    build: .
+    ports: ["5080:8080"]
+    environment:
+      ConnectionStrings__SqlServer: "Server=sql;Database=Chhota;User Id=sa;Password=${MSSQL_SA_PASSWORD:-Chhota_Dev_2026};TrustServerCertificate=True"
+      ConnectionStrings__Redis: "redis:6379,abortConnect=false"
+    depends_on: [sql, redis]
+
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD:-Chhota_Dev_2026}"
+    volumes: ["sql-data:/var/opt/mssql"]
+
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  sql-data:
